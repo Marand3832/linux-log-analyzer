@@ -1,0 +1,11 @@
+Dec 25 08:10:12 web-server sshd[1024]: Accepted password for admin from 192.168.1.50 port 54321 ssh2
+Dec 25 08:15:01 web-server sshd[1025]: Failed password for invalid user root from 203.0.113.45 port 44120 ssh2
+Dec 25 08:15:03 web-server sshd[1026]: Failed password for invalid user root from 203.0.113.45 port 44122 ssh2
+Dec 25 08:15:05 web-server sshd[1027]: Failed password for invalid user admin from 203.0.113.45 port 44125 ssh2
+Dec 25 08:15:07 web-server sshd[1028]: Failed password for invalid user test from 203.0.113.45 port 44128 ssh2
+Dec 25 08:15:09 web-server sshd[1029]: Failed password for invalid user ubuntu from 203.0.113.45 port 44130 ssh2
+Dec 25 08:18:22 web-server sshd[1030]: Failed password for jdoe from 198.51.100.12 port 51200 ssh2
+Dec 25 08:20:00 web-server sshd[1031]: Accepted password for jdoe from 198.51.100.12 port 51205 ssh2
+Dec 25 08:25:11 web-server sshd[1032]: Failed password for root from 192.0.2.88 port 39811 ssh2
+Dec 25 08:25:12 web-server sshd[1033]: Failed password for root from 192.0.2.88 port 39812 ssh2
+Dec 25 08:25:14 web-server sshd[1034]: Failed password for root from 192.0.2.88 port 39815 ssh2
