@@ -1,21 +1,60 @@
-# Linux SSH Log Analyzer
+# Linux Log Analyzer (`v2.0.0`)
 
-A lightweight Python script that parses Linux authentication logs (`auth.log`) to detect potential SSH brute-force attacks and summarize failed login attempts by IP address.
+A modular Python CLI tool that parses Linux SSH authentication logs (`auth.log`), detects brute-force bursts, user enumeration, and post-failure logins, and outputs human-readable or structured JSON reports.
 
-## What It Detects
-* Failed SSH password attempts (including invalid user probes) using regular expressions.
-* Groups failed attempts by source IP and lists targeted usernames.
-* Flags IPs that reach the brute-force threshold (3+ failed attempts).
+## What's New: `v1.0` vs. `v2.0.0`
 
-## How to Run
-python3 analyzer.py
+| Feature | `v1.0` / `v1.0.0` | `v2.0.0` |
+| --- | --- | --- |
+| Architecture | Single-file script (`analyzer.py`) | Modular package (`analyzer/parsers`, `detectors`, `reporters`, `cli.py`) |
+| Detection | Basic failed-login count per IP | Sliding-window burst, user enumeration, and success-after-failures |
+| Noise Filtering | None | IP & CIDR allowlisting (`--allowlist`, `--allowlist-file`) |
+| Output Formats | Plain text only | Plain text and structured JSON (`--format json`) |
+| CLI | Hardcoded / basic path | Full `argparse` interface with configurable thresholds and window |
 
-## Sample Output
-=== SSH Log Analysis Report ===
-File scanned: sample_auth.log
-Total failed SSH attempts: 9
+## Project Structure
 
-Failed Attempts by IP:
-  203.0.113.45: 5 failed (users: admin, root, test, ubuntu)  <-- ALERT: Possible brute force
-  192.0.2.88: 3 failed (users: root)  <-- ALERT: Possible brute force
-  198.51.100.12: 1 failed (users: jdoe)
+```text
+linux-log-analyzer/
+├── analyzer/
+│   ├── cli.py
+│   ├── parsers/ssh_auth.py
+│   ├── detectors/brute_force.py
+│   └── reporters/formats.py
+├── samples/sample_auth.log
+└── analyzer.pycat <<'EOF' > README.md
+# Linux Log Analyzer (`v2.0.0`)
+
+A modular Python CLI tool that parses Linux SSH authentication logs (`auth.log`), detects brute-force bursts, user enumeration, and post-failure logins, and outputs human-readable or structured JSON reports.
+
+## What's New: `v1.0` vs. `v2.0.0`
+
+| Feature | `v1.0` / `v1.0.0` | `v2.0.0` |
+| --- | --- | --- |
+| Architecture | Single-file script (`analyzer.py`) | Modular package (`analyzer/parsers`, `detectors`, `reporters`, `cli.py`) |
+| Detection | Basic failed-login count per IP | Sliding-window burst, user enumeration, and success-after-failures |
+| Noise Filtering | None | IP & CIDR allowlisting (`--allowlist`, `--allowlist-file`) |
+| Output Formats | Plain text only | Plain text and structured JSON (`--format json`) |
+| CLI | Hardcoded / basic path | Full `argparse` interface with configurable thresholds and window |
+
+## Project Structure
+
+```text
+linux-log-analyzer/
+├── analyzer/
+│   ├── cli.py
+│   ├── parsers/ssh_auth.py
+│   ├── detectors/brute_force.py
+│   └── reporters/formats.py
+├── samples/sample_auth.log
+└── analyzer.py
+cat <<'EOF' >> README.md
+
+## Usage
+
+```bash
+python3 -m analyzer.cli samples/sample_auth.log
+python3 -m analyzer.cli samples/sample_auth.log --allowlist 198.51.100.0/24 --format json
+python3 -m analyzer.cli samples/sample_auth.log --threshold 5 --window-seconds 60
+python3 -m analyzer.cli samples/sample_auth.log --allowlist-file trusted_ips.txt
+CLI Options
